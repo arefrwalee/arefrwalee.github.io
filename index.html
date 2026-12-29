@@ -54,8 +54,6 @@ body { background: var(--bg); color: var(--body); font-family: var(--font-en); f
 [lang="en"] { font-family: var(--font-en); }
 .wrap { max-width: 920px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .switch { background: var(--band); }
-.switch { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--band); }
 .switch .wrap { display: flex; justify-content: flex-end; gap: 4px; padding-block: 10px; }
 .switch button { font: inherit; font-size: 14px; font-weight: 600; color: var(--band-muted); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 6px 14px; cursor: pointer; min-height: 36px; }
 .switch button[aria-pressed="true"] { color: var(--band-ink); border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.08); }
@@ -116,9 +114,6 @@ h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .dl .menu { position: absolute; inset-inline-start: 0; top: calc(100% + 6px); min-width: 190px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px; box-shadow: 0 10px 28px rgba(0,0,0,.25); display: grid; gap: 2px; z-index: 40; }
 .dl .menu a { display: block; padding: 10px 12px; border-radius: 6px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
 .dl .menu a:hover, .dl .menu a:focus-visible { background: var(--soft); outline: none; }
-html, body { overflow-anchor: none; }
-.hero { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--navh, 57px) - 1px); z-index: 15; }
-@media print { .hero { position: static !important; } }
 .contact a { color: inherit; text-decoration: none; }
 .contact a:hover { opacity: .8; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -233,9 +228,7 @@ html, body { overflow-anchor: none; }
   if (t0 !== 'dark' && t0 !== 'light') { try { t0 = localStorage.getItem('cv-theme'); } catch (e) { t0 = null; } }
   if (t0 !== 'dark' && t0 !== 'light') { t0 = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
   setTheme(t0, false);
-  var nav = document.querySelector('.switch');
-  function navH() { document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px'); }
-  navH(); window.addEventListener('resize', navH);
+  
   var dl = document.querySelector('.dl');
   if (dl) { document.addEventListener('click', function (e) { if (!dl.contains(e.target)) dl.removeAttribute('open'); }); }
   tb.addEventListener('click', function () { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true); });
