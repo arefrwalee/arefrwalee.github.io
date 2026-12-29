@@ -37,15 +37,15 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0e1520; --surface: #151f2e; --band: #0a101a; --band-ink: #eef2f8; --band-muted: #9eaec6;
-    --ink: #e9eef6; --body: #cdd6e3; --muted: #93a1b8; --line: #243248; --accent: #9db0cc;
-    --pill-bg: #2a3c58; --pill-ink: #f2f5fa; --soft: #1b2738; color-scheme: dark;
+    --bg: #171e2b; --surface: #212b3c; --band: #26344d; --band-ink: #e8edf5; --band-muted: #aab8cd;
+    --ink: #e3e9f2; --body: #c3ccda; --muted: #9aa8bd; --line: #3a4960; --accent: #a9bbd6;
+    --pill-bg: #33466a; --pill-ink: #eef2f8; --soft: #1c2636; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0e1520; --surface: #151f2e; --band: #0a101a; --band-ink: #eef2f8; --band-muted: #9eaec6;
-  --ink: #e9eef6; --body: #cdd6e3; --muted: #93a1b8; --line: #243248; --accent: #9db0cc;
-  --pill-bg: #2a3c58; --pill-ink: #f2f5fa; --soft: #1b2738; color-scheme: dark;
+  --bg: #171e2b; --surface: #212b3c; --band: #26344d; --band-ink: #e8edf5; --band-muted: #aab8cd;
+  --ink: #e3e9f2; --body: #c3ccda; --muted: #9aa8bd; --line: #3a4960; --accent: #a9bbd6;
+  --pill-bg: #33466a; --pill-ink: #eef2f8; --soft: #1c2636; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -68,6 +68,16 @@ body { background: var(--bg); color: var(--body); font-family: var(--font-en); f
 [lang="ar"] .contact small { letter-spacing: 0; text-transform: none; font-size: 13px; }
 main .wrap { padding-block: 36px 56px; display: grid; gap: 40px; }
 section { min-width: 0; }
+@media screen {
+  :root[data-theme="dark"] main section { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 18px; }
+  :root[data-theme="dark"] main section .stat, :root[data-theme="dark"] main section .edu, :root[data-theme="dark"] main section .ref { background: var(--bg); }
+  :root[data-theme="dark"] main .wrap { gap: 18px; }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) main section { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 18px; }
+  :root:not([data-theme="light"]) main section .stat, :root:not([data-theme="light"]) main section .edu, :root:not([data-theme="light"]) main section .ref { background: var(--bg); }
+  :root:not([data-theme="light"]) main .wrap { gap: 18px; }
+}
 h2 { margin: 0 0 16px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 14px; }
 h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 [lang="ar"] h2 { letter-spacing: 0; text-transform: none; font-size: 16px; }
